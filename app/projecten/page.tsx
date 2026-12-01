@@ -28,7 +28,7 @@ export default async function Projects() {
             ) : repos.length === 0 ? (
                 <p className="text-gray-500">Geen repositories gevonden.</p>
             ) : (
-                <ul className="grid gap-4 sm:grid-cols-2">
+                <ul className="grid grid-cols-2 gap-4">
                     {repos.map((repo) => (
                         <li key={repo.id}>
                             <a
@@ -37,7 +37,7 @@ export default async function Projects() {
                                 rel="noopener noreferrer"
                                 className="flex h-full flex-col rounded-lg border border-gray-200 p-5 transition hover:border-blue-600 hover:shadow-sm"
                             >
-                                <h2 className="mb-2 font-semibold text-blue-600">
+                                <h2 className="mb-2 font-semibold wrap-break-word text-blue-600">
                                     {repo.name}
                                 </h2>
                                 <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500">
