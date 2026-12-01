@@ -18,13 +18,12 @@ const API_VERSION = "2026-03-10";
 
 /**
  * Haalt de publieke repositories op, recentst bijgewerkt eerst.
- * Forks, gearchiveerde repo's en de profiel-README-repo worden weggefilterd.
  * Geeft `null` terug als GitHub niet bereikbaar is, zodat de pagina
  * een foutmelding kan tonen in plaats van "geen projecten".
  */
 export async function getRepositories(): Promise<RepositoryInfo[] | null> {
     try {
-        const repos = await octokit.paginate(octokit.rest.repos.listForUser, {
+        const response = await octokit.request("GET /users/{username}/repos", {
             username: GITHUB_USERNAME,
             type: "owner",
             sort: "pushed",
@@ -36,14 +35,13 @@ export async function getRepositories(): Promise<RepositoryInfo[] | null> {
             },
         });
 
-        return repos
-            .map((repo): RepositoryInfo => ({
-                id: Number(repo.id),
-                name: repo.name,
-                url: repo.html_url,
-                language: repo.language ?? null,
-                updatedAt: repo.pushed_at ?? null,
-            }));
+        return response.data.map((repo): RepositoryInfo => ({
+            id: Number(repo.id),
+            name: repo.name,
+            url: repo.html_url,
+            language: repo.language ?? null,
+            updatedAt: repo.pushed_at ?? null,
+        }));
     } catch (error) {
         if (error instanceof RequestError) {
             console.error(`GitHub API Error [${error.status}]: ${error.message}`);
