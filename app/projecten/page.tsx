@@ -40,11 +40,11 @@ export default async function Projects() {
                                 <h2 className="mb-2 font-semibold wrap-break-word text-blue-600">
                                     {repo.name}
                                 </h2>
-                                <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500">
+                                <div className="flex flex-col gap-1 text-xs text-gray-500">
                                     {repo.language && <span>{repo.language}</span>}
                                     {repo.updatedAt && (
                                         <span>
-                                            Bijgewerkt {dateFormatter.format(new Date(repo.updatedAt))}
+                                            Bijgewerkt op: {dateFormatter.format(new Date(repo.updatedAt))}
                                         </span>
                                     )}
                                 </div>
