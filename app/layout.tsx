@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Header from "../components/Header";
+import Header from "@/components/Header";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,8 +13,21 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const description =
+  "Portfolio van Alexander Bultynck, student en aspirant softwareontwikkelaar.";
+
 export const metadata: Metadata = {
-  title: "Portfolio",
+  title: {
+    default: "Alexander Bultynck | Portfolio",
+    template: "%s | Alexander Bultynck",
+  },
+  description,
+  openGraph: {
+    title: "Alexander Bultynck | Portfolio",
+    description,
+    type: "website",
+    locale: "nl_BE",
+  },
 };
 
 export default function RootLayout({
@@ -24,10 +37,10 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="nl"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="flex min-h-full flex-col bg-white font-sans text-gray-900">
         <Header />
         {children}
       </body>

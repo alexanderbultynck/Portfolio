@@ -1,31 +1,35 @@
-'use client'
+"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const navLinks = [
-    { href: '/', label: 'Home' },
-    { href: '/projecten', label: 'Projecten' },
-    { href: '/cv', label: 'CV' },
-    { href: '/contact', label: 'Contact' },
+    { href: "/", label: "Home" },
+    { href: "/projecten", label: "Projecten" },
+    { href: "/cv", label: "CV" },
+    { href: "/contact", label: "Contact" },
 ];
 
 export default function Header() {
-    const pathname = usePathname()
+    const pathname = usePathname();
 
     return (
-        <header>
-            <nav className="text-center grid grid-cols-4 gap-4 p-4 bg-gray-200">
-                {navLinks.map(link => (
-                    <Link 
-                    key={link.href} 
-                    href={link.href} 
-                    className={`transition-colors duration-300 hover:text-blue-500 ${pathname === link.href ? 'text-blue-500' : 'text-gray-700 '}`}
-                    >
-                        {link.label}
-                    </Link>
-                ))}
+        <header className="bg-gray-100">
+            <nav className="mx-auto flex max-w-4xl flex-wrap justify-center gap-x-8 gap-y-2 p-4">
+                {navLinks.map((link) => {
+                    const isActive = pathname === link.href;
+                    return (
+                        <Link
+                            key={link.href}
+                            href={link.href}
+                            aria-current={isActive ? "page" : undefined}
+                            className={`transition-colors duration-300 hover:text-blue-600 ${isActive ? "font-medium text-blue-600" : "text-gray-700"}`}
+                        >
+                            {link.label}
+                        </Link>
+                    );
+                })}
             </nav>
         </header>
-    )
+    );
 }

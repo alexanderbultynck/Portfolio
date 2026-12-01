@@ -74,13 +74,24 @@ Make sure you have the following installed:
    npm install
    ```
 
-4. Start the development server:
+4. (Optional, recommended) Create a `.env.local` file with a GitHub token to avoid the
+   unauthenticated API rate limit of 60 requests per hour:
+
+   ```bash
+   GITHUB_TOKEN=your_token_here
+   ```
+
+   A [fine-grained token](https://github.com/settings/personal-access-tokens) with
+   read-only access to public repositories is enough. For production, add it as a
+   Cloudflare secret with `npx wrangler secret put GITHUB_TOKEN`.
+
+5. Start the development server:
 
    ```bash
    npm run dev
    ```
 
-5. Open [http://localhost:3000](http://localhost:3000) in your browser.
+6. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
