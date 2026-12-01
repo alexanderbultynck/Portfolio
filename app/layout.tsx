@@ -18,12 +18,12 @@ const description =
 
 export const metadata: Metadata = {
   title: {
-    default: "Alexander Bultynck | Portfolio",
-    template: "%s | Alexander Bultynck",
+    default: "Home | Portfolio",
+    template: "%s | Portfolio",
   },
   description,
   openGraph: {
-    title: "Alexander Bultynck | Portfolio",
+    title: "Home | Portfolio",
     description,
     type: "website",
     locale: "nl_BE",
