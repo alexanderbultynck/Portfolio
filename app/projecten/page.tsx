@@ -40,12 +40,8 @@ export default async function Projects() {
                                 <h2 className="mb-2 font-semibold text-blue-600">
                                     {repo.name}
                                 </h2>
-                                <p className="mb-4 flex-1 text-sm text-gray-600">
-                                    {repo.description ?? "Geen beschrijving."}
-                                </p>
                                 <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500">
                                     {repo.language && <span>{repo.language}</span>}
-                                    {repo.stars > 0 && <span>★ {repo.stars}</span>}
                                     {repo.updatedAt && (
                                         <span>
                                             Bijgewerkt {dateFormatter.format(new Date(repo.updatedAt))}

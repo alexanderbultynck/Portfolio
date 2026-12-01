@@ -37,14 +37,11 @@ export async function getRepositories(): Promise<RepositoryInfo[] | null> {
         });
 
         return repos
-            .filter((repo) => !repo.fork && !repo.archived && repo.name.toLowerCase() !== GITHUB_USERNAME)
             .map((repo): RepositoryInfo => ({
                 id: Number(repo.id),
                 name: repo.name,
-                description: repo.description,
                 url: repo.html_url,
                 language: repo.language ?? null,
-                stars: repo.stargazers_count ?? 0,
                 updatedAt: repo.pushed_at ?? null,
             }));
     } catch (error) {
