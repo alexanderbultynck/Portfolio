@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { getRepositories } from "@/lib/github";
 
 export const metadata: Metadata = {
     title: "Projecten",
 };
-
-// Pagina maximaal één keer per uur opnieuw genereren (ISR).
-export const revalidate = 3600;
 
 const dateFormatter = new Intl.DateTimeFormat("nl-BE", {
     day: "numeric",
@@ -15,6 +13,8 @@ const dateFormatter = new Intl.DateTimeFormat("nl-BE", {
 });
 
 export default async function Projects() {
+    // Bij elk bezoek opnieuw ophalen in plaats van tijdens de build.
+    await connection();
     const repos = await getRepositories();
 
     return (
