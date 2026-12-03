@@ -39,8 +39,8 @@ export async function getRepositories(): Promise<RepositoryInfo[] | null> {
             id: Number(repo.id),
             name: repo.name,
             url: repo.html_url,
-            language: repo.language ?? null,
-            updatedAt: repo.pushed_at ?? null,
+            language: repo.language,
+            updatedAt: repo.pushed_at,
         }));
     } catch (error) {
         if (error instanceof RequestError) {

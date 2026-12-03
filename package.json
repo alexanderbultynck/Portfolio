@@ -20,10 +20,10 @@
   "devDependencies": {
     "@opennextjs/cloudflare": "^1.20.9",
     "@tailwindcss/postcss": "^4.3.3",
-    "@types/node": "^26.6.11",
+    "@types/node": "^20.19.43",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "eslint": "^10.16.0",
+    "eslint": "^9.39.5",
     "eslint-config-next": "^16.4.0",
     "tailwindcss": "^4.3.3",
     "typescript": "^6",
@@ -33,6 +33,6 @@
     "sharp@0.34.5": true,
     "unrs-resolver@1.12.2": true,
     "esbuild@0.28.2": true,
-    "workerd@1.20261123.1": true
+    "workerd@1.20261129.1": true
   }
 }
